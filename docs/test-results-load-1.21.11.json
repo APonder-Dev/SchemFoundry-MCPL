@@ -1,0 +1,96 @@
+{
+  "version": "1.21.11",
+  "players": 10,
+  "phases": [
+    {
+      "phase": "idle (10 players online, no previews)",
+      "mspt5s": {
+        "avg": 11,
+        "min": 4.7,
+        "max": 109.2
+      },
+      "schemfoundry": "0 sessions; preview loop 0.00 ms/tick avg, 0.00 ms worst over 0 ticks; validations 0.0/s using 0.00 ms main-thread each; ghost block updates 0/s; particles 0/s",
+      "perPlayerPerSecond": {
+        "particles": 0,
+        "blockChanges": 0,
+        "actionBars": 0
+      }
+    },
+    {
+      "phase": "wireframe previews, crosshair moving and rotating",
+      "mspt5s": {
+        "avg": 11.7,
+        "min": 5.4,
+        "max": 91.1
+      },
+      "schemfoundry": "10 sessions; preview loop 1.14 ms/tick avg, 16.61 ms worst over 412 ticks; validations 11.2/s using 0.44 ms main-thread each; ghost block updates 0/s; particles 4046/s",
+      "perPlayerPerSecond": {
+        "particles": 404,
+        "blockChanges": 0,
+        "actionBars": 0
+      }
+    },
+    {
+      "phase": "ghost previews (accurate), moving and rotating",
+      "mspt5s": {
+        "avg": 4.4,
+        "min": 2.7,
+        "max": 9.3
+      },
+      "schemfoundry": "10 sessions; preview loop 0.50 ms/tick avg, 3.54 ms worst over 413 ticks; validations 11.3/s using 0.42 ms main-thread each; ghost block updates 2480/s; particles 4046/s",
+      "perPlayerPerSecond": {
+        "particles": 404,
+        "blockChanges": 245,
+        "actionBars": 0
+      }
+    },
+    {
+      "phase": "after simultaneous deployments",
+      "mspt5s": {
+        "avg": 4.6,
+        "min": 3.1,
+        "max": 8.7
+      },
+      "schemfoundry": "5 sessions; preview loop 0.24 ms/tick avg, 1.60 ms worst over 102 ticks; validations 1.0/s using 0.18 ms main-thread each; ghost block updates 0/s; particles 2020/s",
+      "perPlayerPerSecond": {
+        "particles": 198,
+        "blockChanges": 1,
+        "actionBars": 0
+      }
+    }
+  ],
+  "previewsStarted": 10,
+  "deployments": {
+    "attempted": 5,
+    "completed": 5,
+    "queued": 3,
+    "refused": 0,
+    "lastMessages": [
+      [
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "[SchemFoundry] Construction of example_cabin has started.",
+        "[SchemFoundry] Construction of example_cabin completed. (e7c96e26)"
+      ],
+      [
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "[SchemFoundry] Construction of example_cabin has started.",
+        "[SchemFoundry] Construction of example_cabin completed. (3d6fffec)"
+      ],
+      [
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "[SchemFoundry] Other builds are running; yours is queued (position 1) and starts automatically.",
+        "[SchemFoundry] Construction of example_cabin completed. (e44cefc9)"
+      ],
+      [
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "[SchemFoundry] Other builds are running; yours is queued (position 2) and starts automatically.",
+        "[SchemFoundry] Construction of example_cabin completed. (96a5c5f3)"
+      ],
+      [
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "[SchemFoundry] Other builds are running; yours is queued (position 3) and starts automatically.",
+        "[SchemFoundry] Construction of example_cabin completed. (15b18d57)"
+      ]
+    ]
+  }
+}

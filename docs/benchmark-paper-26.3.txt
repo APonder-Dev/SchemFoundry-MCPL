@@ -1,0 +1,8 @@
+SchemFoundry benchmark 2026-11-27T00:34:57.695297600Z on 26.3-262-827eeeb (MC: 26.3)
+Starting on 26.3-262-827eeeb (MC: 26.3) (Paper), schematic 50x28x35 = 49000 cells, site -2048,-44,2048
+schematic load + validation: 81 ms; rotated template build: 30 ms
+single validation: 100 ms total, 4 ms on the main thread, excavations 49000, status VALID
+10 concurrent validations: 147 ms wall, 15 ms main thread in total; ticks 2, mean tick interval 48.6 ms, worst 56.6 ms (50 ms = 20 TPS)
+deployment COMPLETED in 400 ms; stages (ms) {snapshot=49, classify=24, revalidate-main=31, excavate=98, paste=97, verify=11, commit-main=39}; ticks 8, mean tick interval 50.1 ms, worst 56.9 ms (50 ms = 20 TPS)
+rollback ROLLED_BACK (restored 49000, unchanged 0, conflicts 0) in 192 ms; ticks 3, mean tick interval 47.8 ms, worst 52.4 ms (50 ms = 20 TPS)
+recovery snapshot size on disk: 1 KiB; JVM heap used 621 MiB

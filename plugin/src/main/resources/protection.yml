@@ -1,0 +1,35 @@
+# Protection provider settings. A provider is used automatically when its plugin is installed.
+# If a plugin is installed but its adapter cannot be loaded, SchemFoundry DENIES placements (fail closed).
+providers:
+  worldguard:
+    enabled: true
+    # Honour WorldGuard's own region bypass (/rg bypass). Off by default: deployments then follow normal
+    # region rules even for bypassing staff.
+    respect-region-bypass: false
+  factionsuuid:
+    enabled: true                # requires FactionsUUID 4.x (dev.kitteh.factions, Minecraft 26.1.2+)
+    allow-wilderness: true
+    allow-safezone: false
+    allow-warzone: false
+    respect-admin-bypass: false
+  griefprevention:
+    enabled: true
+    allow-wilderness: true
+  lands:
+    enabled: true
+    allow-wilderness: true
+  towny:
+    enabled: true                # Towny's own wilderness and plot rules decide
+  residence:
+    enabled: true
+    allow-unclaimed: true
+  bentobox:
+    enabled: true                # only BentoBox game worlds; space between islands is always denied
+  griefdefender:
+    enabled: true                # trust-based: claim owner or BUILDER trust
+    allow-wilderness: true
+  kingdomsx:
+    enabled: true
+    allow-unclaimed: true
+    deny-structures: true        # nexus, turrets and other kingdom blocks inside the volume always deny
+    respect-admin-mode: false

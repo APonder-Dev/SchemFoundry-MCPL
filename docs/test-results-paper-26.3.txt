@@ -1,0 +1,35 @@
+SchemFoundry self-test 2026-11-26T00:49:25.901536100Z on 26.3-259-c7097a9 (MC: 26.3)
+Starting on 26.3-259-c7097a9 (MC: 26.3) world=world site=2048,-40,2048
+PASS WorldGuard 7.0.21+2424-da30a99 adapter active - WorldGuardProvider
+PASS FactionsUUID 4.7.2 adapter active - FactionsUuidProvider
+PASS Vault economy hooked
+PASS schematic load (9x6x9 bunker)
+PASS command block schematic rejected - Schematic contains a restricted block (command_block at 0,0,0) that this blueprint is not authorized to place.
+PASS corrupt schematic rejected - Schematic is corrupt or not a gzip-compressed schematic: Not in GZIP format
+PASS path traversal rejected - Illegal file name: ../config.yml
+PASS blueprint item authenticates
+PASS edited blueprint item rejected
+PASS concurrent reservation of one token refused - OK/RESERVED
+PASS underground CUSTOM_Y validation passes - []
+PASS excavation volume counted - excavations=486
+PASS rotated bounds 9x6x9 at anchor - (2044, -40, 2044) -> (2052, -35, 2052)
+PASS deployment accepted
+PASS deployment COMPLETED - COMPLETED 
+PASS shell block pasted - STONE_BRICKS
+PASS interior excavated to air - AIR
+PASS stair rotated to face east - minecraft:stone_brick_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
+PASS no item drops from excavation - drops=0
+PASS single-use token redeemed once - EXHAUSTED used=1
+PASS redeemed token cannot be reserved again
+PASS overlapping placement onto built structure rejected - [UNAUTHORIZED_TERRAIN, PROTECTED_CONTAINER]
+PASS rollback ROLLED_BACK without conflicts - ROLLED_BACK (restored 486, unchanged 0, conflicts 0)
+PASS terrain restored after rollback - DEEPSLATE
+PASS world height limit enforced - [HEIGHT_LIMIT]
+PASS world minimum height enforced - [HEIGHT_LIMIT]
+PASS protected container blocks excavation - [PROTECTED_CONTAINER]
+PASS water above a solid roof is not a hazard - []
+PASS water next to an open excavation rejected - [FLUID_EXPOSURE]
+PASS bedrock mode sits directly above the bedrock floor - anchorY=-59 floorTop=-60
+PASS bedrock mode never replaces bedrock - []
+PASS interrupted deployment rolled back on startup recovery - ROLLED_BACK interior=DEEPSLATE (token was EXHAUSTED)
+Finished: 32 passed, 0 failed

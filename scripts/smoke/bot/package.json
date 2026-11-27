@@ -1,0 +1,6 @@
+{
+  "name": "schemfoundry-smoke-bot",
+  "private": true,
+  "description": "Local offline-mode client that plays SchemFoundry in-game scenarios against a test server",
+  "dependencies": { "mineflayer": "4.39.0" }
+}

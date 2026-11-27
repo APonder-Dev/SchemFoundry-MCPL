@@ -1,0 +1,151 @@
+{
+  "version": "1.21.11",
+  "results": [
+    {
+      "name": "right-click starts a preview session",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] Loading blueprint example_cabin...",
+        "[SchemFoundry] Previewing example_cabin (surface). Left-click rotates, right-click confirms, sneak+left-click cancels."
+      ]
+    },
+    {
+      "name": "wireframe particles are sent to the player",
+      "pass": true,
+      "detail": {
+        "packets": 808
+      }
+    },
+    {
+      "name": "surface placement on flat ground validates",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] example_cabin mode surface, rotation 0°, anchor 0 -60 8, size 7x5x7, locked false",
+        "[SchemFoundry] Valid: 0 blocks excavated, 172 blocks placed."
+      ]
+    },
+    {
+      "name": "surface anchor rests on the grass (Y -60)",
+      "pass": true,
+      "detail": "[SchemFoundry] example_cabin mode surface, rotation 0°, anchor 0 -60 8, size 7x5x7, locked false"
+    },
+    {
+      "name": "left-click rotates 90 degrees",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] example_cabin mode surface, rotation 90°, anchor 0 -60 8, size 7x5x7, locked false",
+        "[SchemFoundry] Valid: 0 blocks excavated, 172 blocks placed."
+      ]
+    },
+    {
+      "name": "ghost preview shows schematic blocks to the client",
+      "pass": true,
+      "detail": "cobblestone"
+    },
+    {
+      "name": "ghost preview does not change the server world",
+      "pass": true
+    },
+    {
+      "name": "cancelling restores the real blocks on the client",
+      "pass": true,
+      "detail": "air"
+    },
+    {
+      "name": "right-click opens the confirmation GUI",
+      "pass": true,
+      "detail": "{\"type\":\"compound\",\"value\":{\"color\":{\"type\":\"string\",\"value\":\"dark_gray\"},\"text\":{\"type\":\"string\",\"value\":\"SchemFoundry — Confirm Placement\"}}}"
+    },
+    {
+      "name": "construction completes after CONFIRM",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] Construction of example_cabin has started.",
+        "[SchemFoundry] Construction of example_cabin completed. (525a96e8)"
+      ]
+    },
+    {
+      "name": "server world contains the cabin floor",
+      "pass": true
+    },
+    {
+      "name": "blueprint item consumed only after success",
+      "pass": true,
+      "detail": {
+        "before": 1,
+        "after": 0
+      }
+    },
+    {
+      "name": "placing onto an existing build is rejected",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] example_cabin mode surface, rotation 0°, anchor 2 -64 5, size 7x5x7, locked false",
+        "[SchemFoundry] SURFACE_UNEVEN: The terrain under the footprint varies by 5 blocks (allowed: 4)."
+      ]
+    },
+    {
+      "name": "bedrock mode places the bunker directly above bedrock (Y -63)",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] example_bunker mode bedrock, rotation 0°, anchor 20 -63 0, size 9x6x9, locked false",
+        "[SchemFoundry] Valid: 243 blocks excavated, 296 blocks placed."
+      ]
+    },
+    {
+      "name": "no target in range asks the player to aim",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] Loading blueprint example_cabin...",
+        "[SchemFoundry] Previewing example_cabin (surface). Left-click rotates, right-click confirms, sneak+left-click cancels.",
+        "[SchemFoundry] Look at a block within 48 blocks to choose where to build."
+      ]
+    },
+    {
+      "name": "no placement is validated without a target",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] example_cabin mode surface, rotation 0°, anchor 0 -59 0, size 7x5x7, locked false",
+        "[SchemFoundry] Checking excavation, collisions, and land permissions..."
+      ]
+    },
+    {
+      "name": "WorldGuard region created",
+      "pass": true,
+      "detail": [
+        "A new region has been made named 'sftest'.",
+        "(FAWE) (This region is NOW PROTECTED from modification from others. Don't want that? Use /rg flag sftest passthrough allow)"
+      ]
+    },
+    {
+      "name": "WorldGuard denies placement for a non-member (op does not bypass)",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] PROTECTION: This structure intersects protected WorldGuard land."
+      ]
+    },
+    {
+      "name": "WorldGuard allows placement for a region member",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] example_cabin mode surface, rotation 0°, anchor 40 -60 40, size 7x5x7, locked false",
+        "[SchemFoundry] Valid: 0 blocks excavated, 172 blocks placed."
+      ]
+    },
+    {
+      "name": "member deployment inside the region completes",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] Construction of example_cabin has started.",
+        "[SchemFoundry] Construction of example_cabin completed. (64077099)"
+      ]
+    },
+    {
+      "name": "WorldGuard block-place deny flag is honoured for members",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] PROTECTION: This structure intersects protected WorldGuard land."
+      ]
+    }
+  ]
+}

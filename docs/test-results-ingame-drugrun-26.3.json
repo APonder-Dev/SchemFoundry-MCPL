@@ -1,0 +1,187 @@
+{
+  "version": "26.3 via 26.1",
+  "results": [
+    {
+      "name": "rival faction created and claimed its chunk",
+      "pass": true,
+      "detail": [
+        "***SFRival created a new faction sfrival.",
+        "***SFRival claimed land for sfrival from Wilderness."
+      ]
+    },
+    {
+      "name": "SFBot faction created and claimed its chunk",
+      "pass": true,
+      "detail": [
+        "***SFBot created a new faction sfbots.",
+        "***SFBot claimed land for sfbots from Wilderness."
+      ]
+    },
+    {
+      "name": "preview starts on 26.3 through ViaVersion",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] Loading blueprint example_bunker...",
+        "[SchemFoundry] Previewing example_bunker (customy). Left-click rotates, right-click confirms, sneak+left-click cancels.",
+        "Checking excavation, collisions, and land permissions...",
+        "Checking excavation, collisions, and land permissions...",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "[SchemFoundry] Base Y set to 160.",
+        "Checking excavation, collisions, and land permissions...",
+        "Checking excavation, collisions, and land permissions...",
+        "Checking excavation, collisions, and land permissions..."
+      ]
+    },
+    {
+      "name": "wilderness placement allowed",
+      "pass": true,
+      "detail": [
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)"
+      ]
+    },
+    {
+      "name": "placement in own faction claim allowed",
+      "pass": true,
+      "detail": [
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)"
+      ]
+    },
+    {
+      "name": "placement in rival faction claim denied",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] PROTECTION: This structure intersects land claimed by sfrival."
+      ]
+    },
+    {
+      "name": "paid deployment completes",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] Construction of sf_test_paid has started.",
+        "[SchemFoundry] Construction of sf_test_paid completed. (ecaefabf)"
+      ]
+    },
+    {
+      "name": "Vault charged exactly the blueprint cost (250)",
+      "pass": true,
+      "detail": {
+        "before": 1000,
+        "after": 750
+      }
+    },
+    {
+      "name": "deployment refused when the player cannot afford it",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] Deployment refused: You cannot afford this blueprint: 250.00 money.",
+        "Checking excavation, collisions, and land permissions...",
+        "Checking excavation, collisions, and land permissions...",
+        "Checking excavation, collisions, and land permissions...",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)"
+      ]
+    },
+    {
+      "name": "nothing charged when refused",
+      "pass": true,
+      "detail": {
+        "balance": 10
+      }
+    },
+    {
+      "name": "blueprint item kept when refused",
+      "pass": true
+    },
+    {
+      "name": "player standing in the build area blocks placement",
+      "pass": true,
+      "detail": [
+        "[SchemFoundry] ENTITY: A player or protected entity is inside the build area; it must move out first."
+      ]
+    },
+    {
+      "name": "library GUI lists the blueprints",
+      "pass": true,
+      "detail": {
+        "title": "{\"type\":\"compound\",\"value\":{\"color\":{\"type\":\"string\",\"value\":\"dark_gray\"},\"text\":{\"type\":\"string\",\"value\":\"Blueprint Library (1/1)\"}}}",
+        "entries": 5
+      }
+    },
+    {
+      "name": "admin click in the library hands out a blueprint",
+      "pass": true
+    },
+    {
+      "name": "PlaceholderAPI exposes the preview session",
+      "pass": true,
+      "detail": {
+        "previewing": "true",
+        "session_blueprint": "example_bunker",
+        "session_mode": "customy",
+        "session_status": "valid",
+        "blueprints": "5"
+      }
+    },
+    {
+      "name": "failed build is rolled back and reported",
+      "pass": true,
+      "detail": [
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "Placement valid. Right-click to confirm. (0 blocks to excavate)",
+        "[SchemFoundry] Construction of sf_test_fail has started.",
+        "[SchemFoundry] Construction failed (Injected test failure during PASTING) and the area was restored. Your blueprint was not used. (816b98a7)"
+      ]
+    },
+    {
+      "name": "money refunded after a failed build",
+      "pass": true,
+      "detail": {
+        "balance": 1000
+      }
+    },
+    {
+      "name": "blueprint kept after a failed build",
+      "pass": true
+    },
+    {
+      "name": "server halted mid-build (simulated crash)",
+      "pass": true,
+      "detail": {
+        "exitCode": 137
+      }
+    },
+    {
+      "name": "startup recovery rolled the interrupted build back",
+      "pass": true,
+      "detail": "[18:36:47 WARN]: [SchemFoundry] Startup recovery e0da81f3: ROLLED_BACK (restored 0, unchanged 486, conflicts 0)\r"
+    },
+    {
+      "name": "money refunded after the crash (player offline)",
+      "pass": true,
+      "detail": {
+        "balance": 1000
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+name: SchemFoundry
+version: '${version}'
+main: dev.aponder.schemfoundry.SchemFoundryPlugin
+api-version: '1.20'
+description: Interactive blueprint items that deploy FAWE schematics with preview, excavation, claim checks and recovery.
+author: Anthony Ponder
+website: https://github.com/APonder-Dev/SchemFoundry-MCPL
+depend: [FastAsyncWorldEdit]
+softdepend: [WorldGuard, Factions, FactionsUUID, Kingdoms, GriefPrevention, Lands, Towny, Residence, BentoBox,
+  GriefDefender, Vault, PlaceholderAPI]
+
+commands:
+  schemfoundry:
+    description: SchemFoundry blueprint commands
+    usage: /<command> help
+    aliases: [sf]
+
+permissions:
+  schemfoundry.use:
+    description: Use blueprint items
+    default: true
+  schemfoundry.library:
+    description: Open the blueprint library GUI
+    default: true
+  schemfoundry.preview:
+    description: Enter placement preview
+    default: true
+  schemfoundry.preview.wireframe:
+    description: Use the particle wireframe preview
+    default: true
+  schemfoundry.preview.ghost:
+    description: Use the client-side ghost preview
+    default: true
+  schemfoundry.preview.layers:
+    description: Use the layer-by-layer ghost preview
+    default: true
+  schemfoundry.place:
+    description: Confirm and deploy blueprints
+    default: true
+  schemfoundry.place.surface:
+    description: Use surface placement
+    default: true
+  schemfoundry.place.customy:
+    description: Use custom Y placement
+    default: true
+  schemfoundry.place.bedrock:
+    description: Use bedrock-floor placement
+    default: true
+  schemfoundry.place.underground:
+    description: Umbrella node for underground placement modes
+    default: true
+    children:
+      schemfoundry.place.customy: true
+      schemfoundry.place.bedrock: true
+  schemfoundry.rotate:
+    description: Rotate previews
+    default: true
+  schemfoundry.admin:
+    description: Base administrator access (does NOT bypass land protection)
+    default: op
+  schemfoundry.admin.give:
+    description: Give and revoke blueprint items
+    default: op
+  schemfoundry.admin.register:
+    description: Register and unregister schematics
+    default: op
+  schemfoundry.admin.reload:
+    description: Reload configuration
+    default: op
+  schemfoundry.admin.history:
+    description: View deployment history
+    default: op
+  schemfoundry.admin.rollback:
+    description: Roll back deployments
+    default: op
+  schemfoundry.admin.recover:
+    description: Recover failed deployments and purge snapshots
+    default: op
+  schemfoundry.admin.selftest:
+    description: Run the destructive in-server self-test (test servers only)
+    default: false
+  schemfoundry.bypass.limits:
+    description: Bypass size, cooldown and usage limits (never land protection or protected blocks)
+    default: false
+  schemfoundry.bypass.protection:
+    description: Bypass land protection checks, only if protection.allow-bypass-permission is true. Audited.
+    default: false

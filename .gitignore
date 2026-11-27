@@ -1,0 +1,21 @@
+# Build output and caches
+.gradle/
+build/
+**/build/
+*.class
+
+# Local test servers, downloads and backups (never commit server data)
+run/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets that a test server may create if run from the repo
+secret.key
+*.secret

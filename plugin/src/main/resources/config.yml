@@ -1,0 +1,176 @@
+# SchemFoundry configuration. See docs/CONFIGURATION.md for every option.
+# Options marked (forced) are safety guarantees and cannot be disabled; setting them to false only logs a warning.
+
+settings:
+  debug: false
+
+preview:
+  enabled: true
+  default-mode: WIREFRAME        # WIREFRAME or GHOST
+  allow-switching: true
+  interaction-range: 48          # blocks the crosshair target can be away
+  grid-snap: 1                   # snap the anchor X/Z to multiples of this
+  validate-delay-ticks: 10       # wait this long after the last movement before validating
+  inactivity-timeout-seconds: 120 # the confirmation screen counts as activity
+  revalidate-seconds: 20         # an idle valid preview is re-checked this often (keeps green honest)
+  snapshot-cache-ticks: 40       # chunk snapshots are shared between validations for this long
+  action-bar-interval-ticks: 30  # status line is re-sent only when it changes or this often
+  session-timeout-seconds: 900
+  max-active-sessions: 50
+
+  wireframe:
+    refresh-ticks: 5
+    particle-spacing: 1.5
+    max-particles-per-update: 200
+    global-max-particles-per-tick: 1500   # shared by all previewing players; per-player budget shrinks as more preview
+    max-distance: 64
+    particle-size: 1.0
+    show-corners: true
+    show-footprint: true
+    show-orientation: true       # white arrow pointing at the schematic's front (its original north side)
+    show-anchor: true
+    show-conflicts: true
+    max-conflict-markers: 24
+    use-adjusting-color: true
+    colors:                      # GREEN RED YELLOW BLUE AQUA ORANGE WHITE PURPLE or #RRGGBB
+      valid: GREEN
+      invalid: RED
+      pending: YELLOW
+      adjusting: AQUA
+
+  ghost:
+    enabled: true
+    default-style: SIMPLIFIED    # ACCURATE, SIMPLIFIED (outer hull), LAYER, CUTAWAY
+    max-blocks: 5000             # above this the preview falls back to the wireframe
+    max-chunks: 16
+    max-distance: 48
+    updates-per-tick: 500        # client block updates sent per tick per player
+    resend-interval-ticks: 200
+    enable-layer-preview: true
+    enable-underground-cutaway: false
+
+placement:
+  require-confirmation: true
+  allow-rotation: true
+  rotation-step: 90              # only 90 is supported
+  surface:
+    enabled: true
+    excavation: false            # surface placements never excavate by default (strict collision)
+    alignment: HIGHEST           # HIGHEST, LOWEST, AVERAGE of the footprint's surface heights
+    max-height-variance: 4
+    min-support-ratio: 0.6
+  custom-y:
+    enabled: true
+    allow-underground: true      # excavate terrain for custom-Y placements
+  bedrock:
+    enabled: true
+    preserve-bedrock: true       # (forced)
+    require-valid-foundation: true
+    scan-height: 8               # only the lowest N layers are searched (never the Nether roof)
+
+excavation:
+  enabled: true
+  clear-entire-schematic-volume: true
+  max-affected-blocks: 50000
+  additional-clearance: 0        # extra cleared ring around sides/top; validated like the schematic volume
+  suppress-drops: true           # (forced) excavation never drops items
+  suppress-mining-xp: true       # (forced) excavation never awards experience
+  protect-containers: true
+  protect-bedrock: true          # (forced)
+  protect-sensitive-blocks: true
+  fluid-policy: REJECT           # REJECT or ALLOW water/lava inside or next to the excavation
+  gravity-policy: REJECT         # REJECT or ALLOW sand/gravel directly above the excavation
+  allowed-materials:             # terrain that may be removed underground
+    - STONE
+    - DEEPSLATE
+    - COBBLED_DEEPSLATE
+    - DIRT
+    - COARSE_DIRT
+    - ROOTED_DIRT
+    - GRASS_BLOCK
+    - GRANITE
+    - DIORITE
+    - ANDESITE
+    - TUFF
+    - CALCITE
+    - GRAVEL
+    - SAND
+    - SANDSTONE
+    - CLAY
+    - SMOOTH_BASALT
+  replaceable-materials:         # may be overwritten by any placement (incl. strict surface placement)
+    - SHORT_GRASS
+    - GRASS
+    - TALL_GRASS
+    - FERN
+    - LARGE_FERN
+    - DEAD_BUSH
+    - SNOW
+    - GLOW_LICHEN
+    - MOSS_CARPET
+    - VINE
+
+collision:
+  # Entities that block a deployment when they stand in a modified cell (they would be trapped or destroyed).
+  # Tokens: PLAYER, ARMOR_STAND, HANGING (item frames, paintings), VEHICLE, TAMED, NAMED, VILLAGER, LIVING (all mobs),
+  # or exact entity type names such as ALLAY.
+  blocking-entities: [PLAYER, ARMOR_STAND, HANGING, VEHICLE, TAMED, NAMED, VILLAGER]
+  surface-policy: STRICT                         # STRICT or EXCAVATE_ALLOWED_TERRAIN
+  underground-policy: EXCAVATE_ALLOWED_TERRAIN   # STRICT or EXCAVATE_ALLOWED_TERRAIN
+
+protection:
+  enabled: true
+  deny-unknown-results: true
+  revalidate-before-paste: true
+  required-providers: []         # e.g. [worldguard] - deny everything if that provider is not loaded
+  allow-bypass-permission: false # if true, schemfoundry.bypass.protection skips land checks (audited)
+  allow-blueprint-opt-out: false # if true, blueprints may set restrictions.require-claim-permission: false
+
+deployment:
+  max-concurrent: 2              # builds running at the same time
+  max-queued: 20                 # further confirmed builds wait their turn (refused only beyond this)
+  max-per-player: 1
+  lock-overlapping-regions: true
+  persist-transactions: true     # (forced)
+  require-recovery-snapshot: true # (forced)
+  rollback-on-failure: true
+  verify-after-paste: true
+  verify-max-mismatch-ratio: 0.0
+  max-duration-seconds: 300
+  auto-recover-interrupted: true # roll back deployments interrupted by a crash on next start
+
+construction:
+  mode: INSTANT                  # INSTANT (one paste) or LAYERED (bottom to top, one layer per step); per blueprint too
+  layer-delay-ticks: 4           # pause between layers in LAYERED mode
+  effects: true                  # particles along each new layer for players within 64 blocks
+
+limits:
+  max-schematic-dimension: 256
+  max-schematic-entities: 64
+  max-schematic-volume: 1000000
+  max-schematic-file-mb: 32
+  max-decompressed-mb: 256
+  max-affected-chunks: 64
+  max-recovery-snapshot-blocks: 1200000
+  max-recovery-storage-mb: 2048
+
+recovery:
+  retention-days: 14             # snapshots of finished deployments are purged after this
+  journal-retention-days: 90     # finished journal records move to deployments/archive/ after this
+
+performance:
+  validation-threads: 2          # worker threads for preview validation (default: max(2, cores / 4))
+
+blueprint-items:
+  block-crafting: true           # blueprint items cannot be used as crafting ingredients
+
+security:
+  allow-command-blocks: false
+  allow-entity-pasting: false    # paste schematic entities of the allowed types (removed again on rollback)
+  allowed-entities: [armor_stand, item_frame, glow_item_frame, painting]  # never mobs by default
+  allow-container-data: false    # strip inventories from schematic containers
+  allow-spawners: false
+  strip-sign-commands: true
+
+selftest:
+  enabled: true                  # /sf admin selftest confirm (destructive; test servers only)
