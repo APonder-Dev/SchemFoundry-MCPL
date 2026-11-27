@@ -375,6 +375,17 @@ public final class SessionManager {
      * A real block changed: previews whose area includes it are re-validated (so a green box is never shown for a
      * world that has changed) and the shared chunk snapshot is dropped.
      */
+    /** An area changed (SchemFoundry's own build or rollback): drop snapshots and re-validate previews there. */
+    public void areaChanged(org.bukkit.World world, dev.aponder.schemfoundry.api.model.BlockBounds area) {
+        plugin.validator().invalidateArea(world, area);
+        for (PreviewSession s : sessions.values()) {
+            if (s.worldId.equals(world.getUID()) && s.plan != null && !s.confirming && !s.deploying
+                    && s.plan.bounds().expand(1).intersects(area)) {
+                s.changed(tick);
+            }
+        }
+    }
+
     public void worldChanged(org.bukkit.World world, int x, int y, int z) {
         plugin.validator().invalidateSnapshot(world, x >> 4, z >> 4);
         for (PreviewSession s : sessions.values()) {

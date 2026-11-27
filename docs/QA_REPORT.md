@@ -53,6 +53,7 @@ edge cases; **Low** = efficiency.
 | 16 | Low | Storage | Deployment journal grew forever | Finished records older than 90 days move to `deployments/archive/` | Code path |
 | 17 | Low | Admin | Unresolved RECOVERY_REQUIRED deployments were only reported once | Admins are reminded when they join | Code path |
 | 18 | Low | Start | A crash between the token reservation and the first journal write would leave the blueprint reserved forever | Startup releases reservations that have no journal record | Unit test |
+| 19 | Medium | Validation | (Introduced by fix 13, caught by the self-test.) World changes that fire no Bukkit events, such as SchemFoundry's own FAWE builds and rollbacks, were not reflected in previews for up to 2 s | The snapshot cache is dropped and nearby previews re-validate after SchemFoundry's builds and rollbacks, explosions and pistons. Edits by other plugins without events can lag a preview by up to 2 s, never a build (builds re-check a fresh snapshot) | Paper 26.3 self-test 36/39 → 39/39 |
 
 Earlier in this project the in-game tests also found and fixed: previews targeting the player's own feet when nothing
 was in range, building over a player standing in the area, and entity pastes one block off under rotation.

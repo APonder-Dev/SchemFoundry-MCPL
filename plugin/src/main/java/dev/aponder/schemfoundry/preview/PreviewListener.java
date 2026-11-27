@@ -90,6 +90,26 @@ public final class PreviewListener implements Listener {
         plugin.sessions().worldChanged(b.getWorld(), b.getX(), b.getY(), b.getZ());
     }
 
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onEntityExplode(org.bukkit.event.entity.EntityExplodeEvent e) {
+        e.blockList().forEach(b -> plugin.sessions().worldChanged(b.getWorld(), b.getX(), b.getY(), b.getZ()));
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onBlockExplode(org.bukkit.event.block.BlockExplodeEvent e) {
+        e.blockList().forEach(b -> plugin.sessions().worldChanged(b.getWorld(), b.getX(), b.getY(), b.getZ()));
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPistonExtend(org.bukkit.event.block.BlockPistonExtendEvent e) {
+        e.getBlocks().forEach(b -> plugin.sessions().worldChanged(b.getWorld(), b.getX(), b.getY(), b.getZ()));
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPistonRetract(org.bukkit.event.block.BlockPistonRetractEvent e) {
+        e.getBlocks().forEach(b -> plugin.sessions().worldChanged(b.getWorld(), b.getX(), b.getY(), b.getZ()));
+    }
+
     @EventHandler
     public void onCraft(PrepareItemCraftEvent e) {
         if (!plugin.settings().blockCrafting) {

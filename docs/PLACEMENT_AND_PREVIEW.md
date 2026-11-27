@@ -45,7 +45,11 @@ ghost preview, validation, the recovery snapshot, excavation, paste, verificatio
 4. *Main thread:* protection providers, API restrictions, `BlueprintPlacementValidateEvent`.
 
 Validation only starts once the target has been stable for `preview.validate-delay-ticks`, and stale results are
-discarded, so moving the camera does not rebuild plans continuously.
+discarded, so moving the camera does not rebuild plans continuously. Chunk snapshots are shared between validations
+for `preview.snapshot-cache-ticks` (2 s). The cache is dropped, and affected previews re-validate, when players place
+or break blocks, on explosions and pistons, and after SchemFoundry's own builds and rollbacks. Edits by other plugins
+that fire no Bukkit events (for example WorldEdit `//set`) can take up to 2 s to appear in a preview. They can never
+cause a wrong build: the deployment re-checks the area against a fresh snapshot right before the first block changes.
 
 ## Players and entities in the way
 

@@ -260,6 +260,7 @@ public final class DeploymentService {
                 editor.paste(world, plan.template(), plan.ax(), plan.ay(), plan.az());
             }
             time(r, "paste", t);
+            notifyAreaChanged(world, r.boundsValue());
             checkpoint(deadline);
             if (!plan.schematic().pasteEntities().isEmpty() && plan.def().allowEntities) {
                 t = System.nanoTime();
@@ -299,6 +300,13 @@ public final class DeploymentService {
         } finally {
             closeQuietly(before);
             closeQuietly(expected);
+        }
+    }
+
+    /** FAWE edits fire no Bukkit events: tell the preview system so nearby previews re-validate. */
+    private void notifyAreaChanged(World world, BlockBounds bounds) {
+        if (plugin.isEnabled()) {
+            Bukkit.getScheduler().runTask(plugin, () -> plugin.sessions().areaChanged(world, bounds));
         }
     }
 
@@ -410,6 +418,7 @@ public final class DeploymentService {
                 ownE = true;
             }
             WorldEditor.RestoreResult res = editor.restore(world, r.boundsValue(), b, e, force);
+            notifyAreaChanged(world, r.boundsValue());
             try {
                 int removed = MainThreadBridge.removeSpawnedEntities(plugin, r);
                 if (removed > 0) {

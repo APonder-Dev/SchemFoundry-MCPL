@@ -257,6 +257,8 @@ public final class SelfTest {
     }
 
     private void validate(PlacementMode mode, int y, Rotation rot, java.util.function.Consumer<ValidatedPlan> next) {
+        // The self-test changes the world with direct block edits (no Bukkit events): never reuse a cached snapshot.
+        plugin.validator().invalidateAllSnapshots();
         PlacementRequest req = new PlacementRequest(new UUID(0, 0), def, schem, world, sx, sz, y, mode, rot,
                 System.nanoTime(), false);
         plugin.validator().validate(null, req, () -> false, next);
@@ -387,6 +389,7 @@ public final class SelfTest {
                     above.setType(Material.DEEPSLATE, false);
                     Block water = world.getBlockAt(sx + 2, sy + 1, sz);
                     water.setType(Material.WATER, false);
+                    plugin.validator().invalidateAllSnapshots();
                     PlacementRequest req = new PlacementRequest(new UUID(0, 0), pitDef, pit, world, sx, sz, sy,
                             PlacementMode.CUSTOM_Y, Rotation.NONE, System.nanoTime(), false);
                     plugin.validator().validate(null, req, () -> false, wet -> {
@@ -524,6 +527,7 @@ public final class SelfTest {
             Bukkit.getScheduler().runTask(plugin, () -> {
                 check("schematic entity accepted for pasting", t.pasteEntities().size() == 1,
                         "entities=" + t.pasteEntities().size());
+                plugin.validator().invalidateAllSnapshots();
                 PlacementRequest req = new PlacementRequest(new UUID(0, 0), towerDef, t, world, sx, sz, sy,
                         PlacementMode.CUSTOM_Y, Rotation.CLOCKWISE_90, System.nanoTime(), false);
                 plugin.validator().validate(null, req, () -> false, plan -> {

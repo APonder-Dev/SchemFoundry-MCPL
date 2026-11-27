@@ -83,6 +83,20 @@ public final class PlacementValidator {
         snapshotCache.remove(snapKey(world.getUID(), BlockPos.chunkKey(cx, cz)));
     }
 
+    /** Main thread. Drops cached snapshots of every chunk the bounds touch. */
+    public void invalidateArea(World world, dev.aponder.schemfoundry.api.model.BlockBounds b) {
+        for (int cx = (b.minX() - 1) >> 4; cx <= (b.maxX() + 1) >> 4; cx++) {
+            for (int cz = (b.minZ() - 1) >> 4; cz <= (b.maxZ() + 1) >> 4; cz++) {
+                invalidateSnapshot(world, cx, cz);
+            }
+        }
+    }
+
+    /** Main thread. Drops every cached snapshot (used after world edits that fire no Bukkit events). */
+    public void invalidateAllSnapshots() {
+        snapshotCache.clear();
+    }
+
     private ChunkSnapshot cachedSnapshot(World world, long key, Chunk chunk) {
         long ttl = settings.snapshotCacheTicks * 50_000_000L;
         long now = System.nanoTime();
