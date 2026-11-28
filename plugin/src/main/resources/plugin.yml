@@ -4,7 +4,6 @@ main: dev.aponder.schemfoundry.SchemFoundryPlugin
 api-version: '1.20'
 description: Interactive blueprint items that deploy FAWE schematics with preview, excavation, claim checks and recovery.
 author: Anthony Ponder
-website: https://github.com/APonder-Dev/SchemFoundry-MCPL
 depend: [FastAsyncWorldEdit]
 softdepend: [WorldGuard, Factions, FactionsUUID, Kingdoms, GriefPrevention, Lands, Towny, Residence, BentoBox,
   GriefDefender, Vault, PlaceholderAPI]
