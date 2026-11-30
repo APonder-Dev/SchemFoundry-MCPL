@@ -253,6 +253,9 @@ public final class SchematicService {
                     if (block.getBlockType().getMaterial().isAir()) {
                         continue;
                     }
+                    if (block.getBlockType() == com.sk89q.worldedit.world.block.BlockTypes.STRUCTURE_VOID) {
+                        continue; // "leave the world as it is" marker: never placed or excavated, so nothing to authorize
+                    }
                     nonAir++;
                     Material m = materials.computeIfAbsent(block.getBlockType(), BukkitAdapter::adapt);
                     var nbt = block.getNbtReference();

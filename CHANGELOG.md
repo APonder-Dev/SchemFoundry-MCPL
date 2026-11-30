@@ -12,6 +12,8 @@ recovery; optional Vault/XP/item costs; public API and events; in-server self-te
 
 ### Fixed during in-game testing
 
+- Schematics using `structure_void` as a "keep the terrain" marker were rejected as restricted blocks. Structure void
+  is never placed or excavated, so the security scan now skips it.
 - A preview started without a block under the crosshair (for example aiming beyond the interaction range) used the
   player's own position as the target and could build on top of the player. It now waits and asks the player to
   aim at a block; nothing is validated or confirmable until a target exists.

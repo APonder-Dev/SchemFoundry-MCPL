@@ -55,3 +55,9 @@ normal FAWE paste.
 
 Containers and other block entities are protected from excavation by default. The pre-deployment recovery
 snapshot stores full block-entity data (inventories, signs, spawner data), so a rollback restores them.
+
+## Keeping terrain with structure void
+
+`structure_void` cells in a schematic mean "leave the world as it is". They are never excavated or placed, and the
+schematic security scan ignores them. Use them to bury a build without opening a pit above it: for example,
+fill everything except a 1x1 ladder shaft above an underground base with structure void.
