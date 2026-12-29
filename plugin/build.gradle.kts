@@ -98,6 +98,7 @@ val compatTargets = listOf(
     CompatTarget("paper1214", libs.paper.api.mc1214, 21),
     CompatTarget("paper12111", libs.paper.api.mc12111, 21),
     CompatTarget("paper263", libs.paper.api.mc263, 25),
+    CompatTarget("paper264", libs.paper.api.mc264, 25), // beta API: move to a stable build once Paper publishes one
 )
 
 val compatTasks = compatTargets.map { target ->

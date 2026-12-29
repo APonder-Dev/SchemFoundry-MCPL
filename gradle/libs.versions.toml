@@ -5,6 +5,7 @@ paper-baseline = "1.20.1-R0.1-SNAPSHOT"
 paper-1-21-4 = "1.21.4-R0.1-SNAPSHOT"
 paper-1-21-11 = "1.21.11-R0.1-SNAPSHOT"
 paper-26-3 = "26.3.build.249-stable"
+paper-26-4 = "26.4.1.build.94-beta"
 fawe = "2.16.3"
 worldguard = "7.0.15"
 factionsuuid = "4.6.0"
@@ -27,6 +28,7 @@ paper-api-baseline = { module = "io.papermc.paper:paper-api", version.ref = "pap
 paper-api-mc1214 = { module = "io.papermc.paper:paper-api", version.ref = "paper-1-21-4" }
 paper-api-mc12111 = { module = "io.papermc.paper:paper-api", version.ref = "paper-1-21-11" }
 paper-api-mc263 = { module = "io.papermc.paper:paper-api", version.ref = "paper-26-3" }
+paper-api-mc264 = { module = "io.papermc.paper:paper-api", version.ref = "paper-26-4" }
 fawe-core = { module = "com.fastasyncworldedit:FastAsyncWorldEdit-Core", version.ref = "fawe" }
 fawe-bukkit = { module = "com.fastasyncworldedit:FastAsyncWorldEdit-Bukkit", version.ref = "fawe" }
 worldguard-bukkit = { module = "com.sk89q.worldguard:worldguard-bukkit", version.ref = "worldguard" }

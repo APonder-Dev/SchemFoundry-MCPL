@@ -10,7 +10,7 @@ Runs 116 JUnit 5 / MockBukkit / Mockito tests (rotation vs FAWE's AffineTransfor
 limits, collision/excavation classification, ledger including concurrent reservation, signed items and tampering,
 journal persistence, region locks, path traversal, decompression bombs, schematic security policy, fail-closed
 protection, settings, MiniMessage injection, pending deliveries) and compiles the plugin against the Paper 1.21.4,
-1.21.11 and 26.3 APIs. Tests run on Java 25 against Paper 26.3 + MockBukkit; each test class gets its own JVM.
+1.21.11, 26.3 and 26.4.1 (beta) APIs. Tests run on Java 25 against Paper 26.3 + MockBukkit; each test class gets its own JVM.
 
 ## 2. In-plugin self-test (real server, real FAWE)
 

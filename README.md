@@ -30,7 +30,7 @@ journal and conflict-aware rollback.
 
 Verified:
 
-- 116 unit tests (`./gradlew build`), plus compile verification against Paper 1.21.4, 1.21.11 and 26.3 APIs.
+- 124 unit tests (`./gradlew build`), plus compile verification against Paper 1.21.4, 1.21.11, 26.3 and 26.4.1 (beta) APIs.
 - In-plugin self-test on real servers: a clean Paper 26.3 server (39/39), the DrugRun Paper 26.3 server (with
   WorldGuard 7.0.21, FactionsUUID 4.7.2 and Vault adapters active) and Paper 1.21.11. Covers schematic security,
   signed items and ledger, rotation, elevation, height limits, excavation, collision, fluids, players/entities in the
